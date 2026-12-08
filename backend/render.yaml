@@ -16,6 +16,6 @@ services:
       - key: GEMINI_MODEL
         value: gemini-2.5-flash
       - key: FRONTEND_ORIGIN
-        sync: false
+        value: https://what-if-hazel.vercel.app
       - key: NOMINATIM_USER_AGENT
         value: WhatIfAI-Hackathon/1.0

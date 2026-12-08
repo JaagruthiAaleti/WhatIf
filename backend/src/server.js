@@ -13,8 +13,23 @@ const app = express();
 const port = Number(process.env.PORT || 5000);
 if (!process.env.JWT_SECRET) console.warn("WARNING: JWT_SECRET is not set. Set it before deployment.");
 
+const allowedOrigins = new Set([
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  "https://what-if-hazel.vercel.app",
+  ...(process.env.FRONTEND_ORIGIN || "")
+    .split(",")
+    .map(origin => origin.trim().replace(/\/+$/, ""))
+    .filter(Boolean)
+]);
+
 app.use(helmet());
-app.use(cors({ origin: process.env.FRONTEND_ORIGIN?.split(",") || "http://localhost:5173" }));
+app.use(cors({
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.has(origin)) return callback(null, true);
+    return callback(new Error(`Origin ${origin} is not allowed by CORS`));
+  }
+}));
 app.use(express.json({ limit: "1mb" }));
 app.use("/api", rateLimit({ windowMs: 60_000, limit: 30, standardHeaders: true, legacyHeaders: false }));
 
@@ -77,4 +92,4 @@ app.use((err, _req, res, _next) => {
   res.status(500).json({ error: "Unexpected server error." });
 });
 
-app.listen(port, () => console.log(`WhatIf AI API running at http://localhost:${port}`));
+app.listen(port, "0.0.0.0", () => console.log(`WhatIf AI API listening on port ${port}`));
