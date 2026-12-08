@@ -134,7 +134,7 @@ The response contains `plan`, `alternatives`, `trace`, `warnings`, and `assumpti
 3. Build command: `npm install`
 4. Start command: `npm start`
 5. Add environment variables from `backend/.env.example`.
-6. Set `FRONTEND_ORIGIN` to your deployed frontend URL.
+6. Set `FRONTEND_ORIGIN` to your deployed frontend URL. The backend also permits this project's Vercel preview URLs.
 7. For persistent SQLite on Render, attach a persistent disk and set `DB_PATH` to a path on that disk (for example `/var/data/whatif.sqlite`). Without a persistent disk, local filesystem data may be lost on redeploy/restart.
 
 ### Frontend — Vercel

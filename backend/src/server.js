@@ -22,11 +22,14 @@ const allowedOrigins = new Set([
     .map(origin => origin.trim().replace(/\/+$/, ""))
     .filter(Boolean)
 ]);
+const vercelPreviewOrigin = /^https:\/\/what-[a-z0-9-]+-jaagruthiaaletis-projects\.vercel\.app$/;
 
 app.use(helmet());
 app.use(cors({
   origin(origin, callback) {
-    if (!origin || allowedOrigins.has(origin)) return callback(null, true);
+    if (!origin || allowedOrigins.has(origin) || vercelPreviewOrigin.test(origin)) {
+      return callback(null, true);
+    }
     return callback(new Error(`Origin ${origin} is not allowed by CORS`));
   }
 }));
