@@ -30,10 +30,17 @@ export async function runPlanner(input) {
   }
 
   const availability = checkAvailability(scenario.activities);
-  trace.push(makeTrace("Availability Agent", "Checked whether appointment-provider integrations are available", "warning", {
-    observation: availability
-  }));
-  if (availability.status !== "verified") warnings.push(availability.message);
+  trace.push(makeTrace(
+    "Availability Agent",
+    availability.status === "unverified"
+      ? "Identified appointment needs; availability remains unverified without a booking integration"
+      : "Checked whether any activity requires appointment verification",
+    "completed",
+    {
+      observation: availability
+    }
+  ));
+  if (availability.status === "unverified") warnings.push(availability.message);
 
   const simulation = await simulate(input, scenario.activities);
   trace.push(makeTrace("Simulation Agent", "Resolved locations with Nominatim and requested an OSRM driving matrix", simulation.fallbackUsed ? "warning" : "completed", {
