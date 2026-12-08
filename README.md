@@ -30,7 +30,7 @@ A runnable implementation of the supplied WhatIf AI problem statement. The MVP f
 - The Availability Agent explicitly reports that no authorised hospital/salon provider API is configured. It never invents slots.
 - The MVP prepares a plan only. It does not book, pay, message providers, or create calendar events.
 - If Gemini is not configured, the app uses a deterministic parser so the end-to-end planner can still be tested. The trace identifies this fallback.
-- Public Nominatim/OSRM endpoints have usage policies and are not production SLAs. For production, use a hosted provider, comply with rate limits, add caching, and review privacy requirements.
+- Nominatim requests are made by the backend, serialized with at least 1.1 seconds between requests, and successful address lookups are cached in memory (up to 1,000 entries) for the lifetime of the process. The configured `NOMINATIM_USER_AGENT` identifies the application; include a contact address as shown below. Public Nominatim/OSRM endpoints have usage policies and are not production SLAs. Multi-instance deployments should use a provider or shared rate-limiting/cache strategy appropriate to their scale, and review privacy requirements.
 
 ## Requirements
 
